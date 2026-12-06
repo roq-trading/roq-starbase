@@ -185,7 +185,7 @@ void OrderEntry::operator()(Trace<server::oms::Batch> const &) {
 }
 
 void OrderEntry::operator()(
-    Trace<CreateOrder> const &, server::oms::Order const &, server::oms::RefData const &, [[maybe_unused]] std::string_view const &request_id) {
+    Trace<server::oms::Create> const &, server::oms::Order const &, server::oms::RefData const &, [[maybe_unused]] std::string_view const &request_id) {
   if (!ready()) [[unlikely]] {
     throw server::oms::NotReady{"not ready"sv};
   }
@@ -193,7 +193,7 @@ void OrderEntry::operator()(
 }
 
 void OrderEntry::operator()(
-    Trace<ModifyOrder> const &,
+    Trace<server::oms::Modify> const &,
     server::oms::Order const &,
     server::oms::RefData const &,
     [[maybe_unused]] std::string_view const &request_id,
@@ -205,7 +205,7 @@ void OrderEntry::operator()(
 }
 
 void OrderEntry::operator()(
-    Trace<CancelOrder> const &,
+    Trace<server::oms::Cancel> const &,
     server::oms::Order const &,
     server::oms::RefData const &,
     [[maybe_unused]] std::string_view const &request_id,
