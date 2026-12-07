@@ -184,39 +184,28 @@ void OrderEntry::operator()(Trace<server::oms::Batch> const &) {
   throw server::oms::NotSupported{"not supported"sv};
 }
 
-void OrderEntry::operator()(
-    Trace<server::oms::Create> const &, server::oms::Order const &, server::oms::RefData const &, [[maybe_unused]] std::string_view const &request_id) {
+void OrderEntry::operator()(Trace<server::oms::Create> const &) {
   if (!ready()) [[unlikely]] {
     throw server::oms::NotReady{"not ready"sv};
   }
   log::fatal("NOT IMPLEMENTED"sv);
 }
 
-void OrderEntry::operator()(
-    Trace<server::oms::Modify> const &,
-    server::oms::Order const &,
-    server::oms::RefData const &,
-    [[maybe_unused]] std::string_view const &request_id,
-    [[maybe_unused]] std::string_view const &previous_request_id) {
+void OrderEntry::operator()(Trace<server::oms::Modify> const &) {
   if (!ready()) [[unlikely]] {
     throw server::oms::NotReady{"not ready"sv};
   }
   log::fatal("NOT IMPLEMENTED"sv);
 }
 
-void OrderEntry::operator()(
-    Trace<server::oms::Cancel> const &,
-    server::oms::Order const &,
-    server::oms::RefData const &,
-    [[maybe_unused]] std::string_view const &request_id,
-    [[maybe_unused]] std::string_view const &previous_request_id) {
+void OrderEntry::operator()(Trace<server::oms::Cancel> const &) {
   if (!ready()) [[unlikely]] {
     throw server::oms::NotReady{"not ready"sv};
   }
   log::fatal("NOT IMPLEMENTED"sv);
 }
 
-void OrderEntry::operator()(Trace<CancelAllOrders> const &, [[maybe_unused]] std::string_view const &request_id) {
+void OrderEntry::operator()(Trace<server::oms::CancelAll> const &) {
   if (!ready()) [[unlikely]] {
     throw server::oms::NotReady{"not ready"sv};
   }
